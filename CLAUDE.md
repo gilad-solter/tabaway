@@ -2,6 +2,45 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Project management (GitHub Projects)
+
+Work is tracked in the GitHub Project **"Tabaway"** (`gilad-solter`, project #1 —
+https://github.com/users/gilad-solter/projects/1). Board flow:
+`Backlog → Ready → In progress → Done` (the `In Review` column is unused — **no
+branches, no PRs**). Tickets are GitHub issues typed by **label**: `feature` or
+`bug`. (Unlike the FHV repo this is modeled on, `gilad-solter/tabaway` is a personal
+repo, so native Issue Types aren't available — the **label is the type**.)
+
+**Dev workflow:** all changes are committed **directly to `main` locally**. Claude
+never creates branches or PRs and never pushes — the user pushes `main` from their IDE.
+
+**Tooling split — important:**
+- The **GitHub MCP server has no Projects tools.** Use MCP only for issues/PRs/comments.
+- **All Project board operations go through the `gh` CLI** (`gh project …`). `gh` is
+  required — do not remove it. Its token needs the `project` scope.
+
+**Skills (use these, don't hand-roll the gh calls):**
+- `whats-next` — list Ready tickets, user picks, move to In progress, dispatch to
+  `build-feature` (`feature`) or `fix-bug` (`bug`).
+- `new-feature` — file a `feature`-labeled issue with enriched context on the board
+  (no type prompt; dispatches to `build-feature` when picked up).
+- `new-bug` — file a `bug`-labeled issue enriched with codebase context on the board
+  (no type prompt; dispatches to `fix-bug` when picked up).
+- `finish-ticket` — commit to `main` with `Closes #n`; user pushes from the IDE.
+- `milestone-status` — what's left on a milestone.
+
+**Automation owned by GitHub (do not duplicate):** new issue → board as `Backlog`;
+**issue closed → `Done`**. Claude moves `Ready→In progress` only. When the user
+pushes `main`, the `Closes #n` commit auto-closes the issue and the built-in
+**"Issue closed → Done"** workflow moves the ticket — Claude never sets `Done`
+itself. The user prioritizes the Ready column (capped at 5) and pushes `main`.
+(These built-in workflows are UI-configured; see the `github-projects-workflow-setup`
+memory for the one-time setup state.)
+
+Milestone context lives in `docs/milestones/<kebab-title>.md` — read the relevant one
+when working a ticket. Exact IDs and `gh` command recipes are in the
+`github-projects-integration` memory.
+
 ## Project status
 
 Tabaway is in **planning / pre-implementation**. The architecture below was designed with the project owner, but **no code is scaffolded yet** — the repo contains only git and this file. Treat "Planned commands" and the structure below as the intended target, not existing reality. Update this file as you scaffold.
